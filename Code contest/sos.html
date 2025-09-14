@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SOS - Women's Safety</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sos">
+    <header>
+        <h1>HerShield</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="helpline.html">Helpline</a></li>
+                <li><a href="emergency.html">Emergency Contacts</a></li>
+                <li><a href="sos.html">SOS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="sos-section">
+            <h2>Emergency SOS</h2>
+            <p>Press the SOS button <b>3 times</b> to activate.</p>
+            <button class="sos-btn" onclick="activateSOS()">🚨 SOS Alert</button>
+            <p id="sos-message" class="sos-message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Women's Safety Initiative</p>
+    </footer>
+
+    <script>
+        let clickCount = 0;
+
+        function activateSOS() {
+            clickCount++;
+            let message = document.getElementById("sos-message");
+
+            if (clickCount < 3) {
+                message.textContent = "Click " + (3 - clickCount) + " more time(s) to activate SOS.";
+                message.style.color = "black";
+            } else {
+                message.textContent = "✅ SOS Activated! Location shared with emergency contacts.";
+                message.style.color = "crimson";
+                clickCount = 0; // reset after activation
+            }
+        }
+    </script>
+</body>
+</html>
